@@ -6,6 +6,7 @@
 set -euo pipefail
 TAG=$1; MODEL_ID=$2; REV=$3; GAMES=$4; NPASS=$5; MAXACT=$6; RUN=$7; MAXTOK=${8:-300000}; MAXCONC=${9:-0}
 HERE=$(cd "$(dirname "$0")" && pwd)
+set -a; [ -f "$HERE/../.env" ] && . "$HERE/../.env"; set +a   # paths only; credentials are unset below
 HARNESS=${HARNESS:-/workspace/fz_harness}
 VENV=${ARC3_VENV:?set ARC3_VENV to the ARC3-Inference virtualenv}
 ENVS=${ARC_ENVS:-/workspace/arc_envs}
