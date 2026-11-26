@@ -106,6 +106,7 @@ The model with the steeper in-context learning curve, and the map that forms wit
 
 ```bash
 pip install -r requirements.txt
+cp .env.example .env                         # optional: paths, HF token; ARC key only for fetching games
 pytest -q tests                              # tokenisation, HMM filter, probe estimators (32 tests)
 
 # GPU (one A100 80GB, BF16; a 27B model needs about 55 GB). Per model:
@@ -118,6 +119,7 @@ python src/figures.py                        # -> results/figures/
 ```
 
 The ARC-AGI-3 runs need dfranzen's ARC3-Inference at commit `10882e33` and the public game files:
+- Download the public game files once with `python arc/fetch_games.py <dir>` (needs `ARC_API_KEY`; requires the `arc_agi` package from the harness environment).
 - Build the frozen harness with `ARC3_INFERENCE_SRC=<path> python arc/build_harness.py <dest>`.
 - Run `arc/run_arc.sh` (settings in `configs/arc.yaml`). No API key reaches the solver process.
 
