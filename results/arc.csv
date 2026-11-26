@@ -1,0 +1,7 @@
+model,run,finish_order,game,state,levels_completed,levels_total,actions,generated_tokens,score,actions_per_completed_level,per_level_actions_vs_human_baseline,run_wallclock_s
+Qwen/Qwen3.5-27B,seeds_qwen35_27b_sb26,0,sb26-7fbdac44,gave_up,1,8,150,54730,1.15,28.0,"28/18,122/28,0/18,0/19,0/31,0/23,0/58,0/18",4238
+Qwen/Qwen3.5-27B,seeds_qwen35_27b_sb26,1,sb26-7fbdac44,gave_up,0,8,150,56602,0.0,,"150/18,0/28,0/18,0/19,0/31,0/23,0/58,0/18",4238
+Qwen/Qwen3.5-27B,seeds_qwen35_27b_sb26,2,sb26-7fbdac44,gave_up,1,8,150,34319,2.78,18.0,"18/18,132/28,0/18,0/19,0/31,0/23,0/58,0/18",4238
+Qwen/Qwen3.8-27B,seeds_qwen38_27b_sb26,0,sb26-7fbdac44,gave_up,3,8,128,298569,13.4,37.7,"14/18,84/28,15/18,15/19,0/31,0/23,0/58,0/18",24047
+Qwen/Qwen3.8-27B,seeds_qwen38_27b_sb26,1,sb26-7fbdac44,gave_up,1,8,67,281911,2.25,20.0,"20/18,47/28,0/18,0/19,0/31,0/23,0/58,0/18",24047
+Qwen/Qwen3.8-27B,seeds_qwen38_27b_sb26,2,sb26-7fbdac44,gave_up,4,8,127,293187,26.79,27.5,"46/18,33/28,15/18,16/19,17/31,0/23,0/58,0/18",24047

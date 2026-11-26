@@ -1,0 +1,10 @@
+# Sequence generation (cmlib.common.gen_seqs). Identical for every model.
+N: 20000                      # symbols per sequence; input = [BOS, x_1..x_{N-1}]
+processes:
+  Wing: {ctor: wing, kwargs: {alpha: 0.98, x: 0.4}}
+  Arch: {ctor: arch, kwargs: {alpha: 0.99}}
+sets:
+  hmm:  {law: hmm, n_seq: 8, seed0: 0}     # true-HMM sequences, seeds 0..7
+  zero: {law: "0", n_seq: 8, seed0: 100}   # matched i.i.d. (0-HMM) controls, seeds 100..107
+shuffle_seed0: 1000           # shuffled-belief control: rng(1000 + seq index)
+alphabet: A                   # " F"," Q"(," V")

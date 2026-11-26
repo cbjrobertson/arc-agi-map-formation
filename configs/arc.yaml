@@ -1,0 +1,14 @@
+# ARC-AGI-3 settings. Identical for both models; only the served checkpoint changes.
+solver_candidate: "M2 F1x (dfranzen Duck-harness fork @ submodule 10882e33 + F1x notebook B1 overlay + F1 sandbox preload + F1x env config); see arc/build_harness.py, arc/run_arc.sh"
+not_carried_over: "REAP448 pruning, MTP drafter and SGLang serving (all specific to Qwen3.8-Flash-Next); priority scheduling (single game); images (text only)"
+serving: {engine: vLLM 0.17.2rc1 (harness pin), dtype: bfloat16, gpu: "1x A100 80GB", max_model_len: 143360, prefix_caching: true, language_model_only: true}
+sampling: {thinking: true, temperature: 0.7, top_p: 0.95, top_k: 20, max_output_tokens: 16384, context_window: 135168}
+budget: {max_actions_per_game: 150, max_generated_tokens_per_game: 300000, wallclock_safety_cap_min: 600}
+input: text only (ASCII board; MULTIMODAL_CONTEXT unset)
+games_source: "public environment files downloaded once to /workspace/arc_envs; played OFFLINE with no ARC key in the solver process"
+screen: {model: Qwen/Qwen3.5-27B, games: [sb26, ft09, r11l], passes: 1, concurrent_streams: 3}
+screen_outcome: "stopped early at 2026-11-25T19:10Z (about 80 min) because three ~100K-token contexts overflowed the KV cache and prefill dominated (prefix-cache hit 31%). State at stop: sb26 step 117 level 2 (1 of 8 levels cleared); ft09 step 104 level 1 (0 of 6); r11l step 73 level 1 (0 of 6)."
+chosen_game: sb26-7fbdac44
+seed_runs: {game: sb26, passes: 3, max_concurrent_streams: 2, note: "2 streams keep both contexts in the KV cache; identical for both models; the truncated screen pass is not counted as a seed"}
+selection_rule: "choose the screened game where Qwen3.5-27B completes >= 1 level but not all; ties -> the one with the most levels left to discriminate (fewest completed fraction above zero); none qualifying -> report and fall back to the game with the most levels"
+seeds: 3 passes per model (vLLM sampling is stochastic; passes are the seeds)

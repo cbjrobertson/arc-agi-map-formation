@@ -1,0 +1,13 @@
+# Activation caching and probe settings. Identical for every model.
+dense_start: 15000            # positions [15000, N) all cached; probes and gate use this window
+sparse: {start: 100, stop: 15000, step: 50}   # trajectory sample
+layer_stride: 4               # cache rows 0 (embeddings), 4, 8, ..., n_blocks (row l+1 = after block l)
+standardise: per-feature z-score from the training pool of each fit
+lambda_rel: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]   # lambda = c * n_train (= trace(C)/D after standardising)
+cv: "outer leave-one-sequence-out (8 folds); inner leave-one-sequence-out over the 7 training sequences selects (layer, lambda)"
+r2: variance-weighted, per test sequence, then averaged
+targets: [belief, win_freq_50, shuffled_belief]
+ks: [0, 1, 2, 3, 4, 6, 8, 12, 16, 32, 64]
+gate: "k_eff (restricted KL, t in [15000,20000)) >= 2"
+windows: [[100, 1000], [1000, 5000], [5000, 10000], [10000, 15000], [15000, 20000]]
+balcells_repro: {split: "random 80/20 within each sequence", estimator: "OLS (min-norm) and ridge, raw activations"}

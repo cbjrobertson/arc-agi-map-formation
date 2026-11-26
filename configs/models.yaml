@@ -1,0 +1,7 @@
+# Hugging Face IDs and pinned revisions (verified via the HF API on 2026-11-25).
+# Both are Qwen3_5ForConditionalGeneration (hybrid Gated DeltaNet + attention, 3:1, 64 blocks);
+# only the text decoder is used. Hub repos created 2026-02-24 (3.5) and 2026-08-05 (3.8).
+models:
+  qwen35_27b: {id: Qwen/Qwen3.5-27B, revision: 81a287ca484a5e71148f5beb7f367bb5286d70f9, bf16_gb: 55.6}
+  qwen38_27b: {id: Qwen/Qwen3.8-27B, revision: 37561816e66b5b9153b1b64c10968c18c1e6f4a0, bf16_gb: 55.6}
+hardware: {gpu: "1x NVIDIA A100 80GB PCIe", precision: bf16}
